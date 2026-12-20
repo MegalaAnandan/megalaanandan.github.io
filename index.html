@@ -124,6 +124,49 @@
       font-size: 1.em;
       text-align: justify;
     }
+    /* Home page overview */
+    .intro { font-size: 1.05em; }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin: 22px 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .card h2 { margin-bottom: 8px; }
+    .card ul { margin: 0; padding-left: 1.1em; }
+    .card li { margin: 6px 0; }
+    .news ul { list-style: none; padding-left: 0; }
+    .date {
+      display: inline-block;
+      min-width: 6.5em;
+      color: #2c3e50;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+    .timeline { list-style: none; padding-left: 0 !important; }
+    .timeline .date { display: block; min-width: 0; font-weight: normal; color: #7f8c8d; }
+    .timeline li { margin: 10px 0; }
+    .muted { color: #666; font-size: 0.92em; }
+    .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
+    .grid .card { margin: 0; }
+    .stack { display: flex; flex-direction: column; gap: 22px; }
+    .expertise { display: grid; grid-template-columns: 12em 1fr; gap: 8px 18px; margin: 0; }
+    .expertise dt { font-weight: bold; color: #2c3e50; }
+    .expertise dd { margin: 0; }
+    details.more summary { cursor: pointer; font-weight: bold; color: #2c3e50; font-size: 1.1em; }
+    details.more[open] summary { margin-bottom: 10px; }
+
+    /* Small screens: sidebar on top, single column */
+    @media (max-width: 900px) {
+      body { display: block; }
+      .sidebar { position: static; width: auto; height: auto; padding: 24px 16px; }
+      .main-content { margin-left: 0; padding: 20px; }
+      .grid, .expertise { grid-template-columns: 1fr; }
+      .expertise dt { margin-top: 6px; }
+      .tab { font-size: 1.2em; margin-bottom: 8px; }
+      .tab-content { font-size: 1.05em; }
+    }
   </style>
 </head>
 <body>
@@ -135,11 +178,12 @@
   <p>Postdoctoral Researcher<br>
     <a href="https://www.mathematik.uni-mainz.de" target="_blank">
       Institut für Mathematik, Johannes Gutenberg Universität Mainz
-    </a>
+    </a><br>
+    <span style="font-size: 0.85em;">From January 2027: <a href="https://math.sciences.ncsu.edu" target="_blank">North Carolina State University</a></span>
   </p>
 
   <div class="social-links" style="text-align: left;">
-  <a href="mailto:manandan@uni-mainz.de" target="_blank" style="display: flex; align-items: center; margin-bottom: 6px; text-decoration: none; color: inherit;">
+  <a href="mailto:megala21297@gmail.com" target="_blank" style="display: flex; align-items: center; margin-bottom: 6px; text-decoration: none; color: inherit;">
     <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/maildotru.svg" alt="Email" style="width: 1em; height: 1em; margin-right: 6px; margin-bottom: 0px">Email
   </a>
   <a href="https://www.researchgate.net/profile/Megala-Anandan-2" target="_blank" style="display: flex; align-items: center; margin-bottom: 6px; text-decoration: none; color: inherit;">
@@ -177,23 +221,94 @@
 
     <!-- Home -->
     <div id="home" class="tab-content active">
-      <p class="content">
-        I am a postdoctoral researcher working with 
-              <a href="https://www.numerik.mathematik.uni-mainz.de/prof-dr-maria-lukacova-medvidova/" 
-              target="_blank">Prof. Dr. Mária Lukáčová-Medviďová</a>, 
-              in the <a href="https://www.numerik.mathematik.uni-mainz.de"
-              target="_blank">Numerical Mathematics group </a>
-              at Johannes Gutenberg Universität Mainz. Prior to my current role, I was a PhD student at the <a href="https://iisc.ac.in"target="_blank">Indian Institute of Science</a>, and 
-              was awarded the <a href="https://www.pmrf.in"target="_blank">Prime Minister's Research Fellowship</a> by the Ministry of Education, Government of India,
-              to pursue my PhD. I am interested in the development and numerical analysis of structure-preserving methods for hyperbolic systems 
-              and multiscale kinetic equations. </p> 
-            <p class="content"> The hyperbolic systems of partial differential equations (PDEs) tend to develop discontinuous solutions even for 
+      <p class="content intro">
+        I am a computational scientist with a PhD in aerospace engineering from the
+        <a href="https://iisc.ac.in" target="_blank">Indian Institute of Science</a>, where I was a
+        <a href="https://www.pmrf.in" target="_blank">Prime Minister's Research Fellow</a>.
+        I design and analyse <strong>structure-preserving numerical methods</strong> for hyperbolic systems and
+        multiscale kinetic equations, and bring the same structure into
+        <strong>physics-informed machine learning</strong> and <strong>data assimilation</strong>.
+        My core domain is computational fluid dynamics, and I have worked across fluid, kinetic and plasma models,
+        taking each method from rigorous analysis to working code.
+      </p>
+
+      <div class="card news">
+        <h2>News</h2>
+        <ul>
+          <li><span class="date">Jan 2027</span> Joining <a href="https://math.sciences.ncsu.edu" target="_blank">North Carolina State University</a> as a postdoctoral researcher with Prof. Alina Chertock.</li>
+          <li><span class="date">Dec 2026</span> Paper on a provably energy-stable, asymptotic-preserving scheme accepted in the <em>Journal of Numerical Mathematics</em>. [<a href="https://arxiv.org/abs/2511.19679" target="_blank">Preprint</a>]</li>
+          <li><span class="date">Dec 2026</span> New preprint: continuous data assimilation for the compressible Navier&ndash;Stokes equations. [<a href="http://arxiv.org/abs/2612.14037" target="_blank">arXiv</a>]</li>
+          <li><span class="date">Dec 2026</span> New single-author preprint: asymptotic-preserving physics-informed neural networks. [<a href="https://arxiv.org/abs/2612.06590" target="_blank">arXiv</a>] [<a href="https://github.com/MegalaAnandan/AP-PINN_bar-Euler" target="_blank">Code</a>]</li>
+        </ul>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Positions</h2>
+          <ul class="timeline">
+            <li><span class="date">From Jan 2027</span><strong>Postdoctoral Researcher</strong>, North Carolina State University, USA<br><span class="muted">with Prof. Alina Chertock; course instructor for Precalculus</span></li>
+            <li><span class="date">Oct 2024 &ndash; Dec 2026</span><strong>Postdoctoral Researcher</strong>, Johannes Gutenberg University Mainz, Germany<br><span class="muted">with <a href="https://www.numerik.mathematik.uni-mainz.de/prof-dr-maria-lukacova-medvidova/" target="_blank">Prof. M&aacute;ria Luk&aacute;&ccaron;ov&aacute;-Medvi&dcaron;ov&aacute;</a></span></li>
+            <li><span class="date">2019 &ndash; 2024</span><strong>Doctoral Researcher</strong>, Indian Institute of Science, Bangalore, India<br><span class="muted">with Prof. S. V. Raghurama Rao; Prime Minister's Research Fellow</span></li>
+          </ul>
+        </div>
+
+        <div class="stack">
+        <div class="card">
+          <h2>Education</h2>
+          <ul class="timeline">
+            <li><span class="date">2019 &ndash; 2024</span><strong>PhD and M.Tech (Research), Aerospace Engineering</strong><br>Indian Institute of Science, Bangalore <span class="muted">&middot; CGPA 9.4/10</span></li>
+            <li><span class="date">2014 &ndash; 2018</span><strong>B.E., Mechanical Engineering</strong><br>PSG College of Technology, Coimbatore (affiliated to Anna University) <span class="muted">&middot; CGPA 9.15/10</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Core expertise</h2>
+          <dl class="expertise">
+            <dt>Simulation</dt>
+            <dd>Compressible Euler and Navier&ndash;Stokes down to the low-Mach limit, kinetic equations, charged-particle dynamics, hyperbolic systems; finite-volume, discontinuous Galerkin, lattice Boltzmann and kinetic schemes; implicit&ndash;explicit (IMEX) time stepping</dd>
+            <dt>Multiscale methods</dt>
+            <dd>Asymptotic-preserving and uniformly accurate schemes for low-Mach, diffusive kinetic and fast-oscillation limits; energy- and entropy-stable discretisations</dd>
+            <dt>Learning &amp; data</dt>
+            <dd>Physics-informed neural networks in PyTorch with automatic differentiation; continuous data assimilation of observations into flow models</dd>
+            <dt>Rigorous analysis</dt>
+            <dd>Stability, convergence and error estimates; validation against benchmarks</dd>
+            <dt>Programming</dt>
+            <dd>Python (NumPy, SciPy, PyTorch, TensorFlow), Julia, MATLAB, C; Linux, git, ParaView, LaTeX</dd>
+          </dl>
+        </div>
+  
+        <div class="card">
+          <h2>Research code</h2>
+          <ul>
+            <li><a href="https://github.com/MegalaAnandan/AP-PINN_bar-Euler" target="_blank"><strong>AP-PINN_bar-Euler</strong></a> (Python, PyTorch): asymptotic-preserving physics-informed neural networks; reproduces all results of the paper.</li>
+            <li><a href="https://github.com/MegalaAnandan/Provable-AP_ES-bar_Euler" target="_blank"><strong>Provable-AP_ES-bar_Euler</strong></a> (Python, Julia): provably energy-stable, asymptotic-preserving finite-volume scheme.</li>
+            <li><a href="https://github.com/MegalaAnandan/NumExp-AP_ES-bar_Euler" target="_blank"><strong>NumExp-AP_ES-bar_Euler</strong></a> (Python): asymptotic-preserving, entropy-stable IMEX finite-volume scheme.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Honours and certificates</h2>
+          <ul>
+            <li><a href="https://www.pmrf.in" target="_blank">Prime Minister's Research Fellowship</a>, Government of India (2019&ndash;2024)</li>
+            <li>Award for best academic performance, PSG College of Technology</li>
+            <li>Fundamentals of Deep Learning, NVIDIA Deep Learning Institute (2024) [<a href="https://drive.google.com/file/d/1V-OxRY69VzhpweWsYOacNOAGKnSaGhsj/view?usp=sharing" target="_blank">Certificate</a>]</li>
+            <li>Invited talks at Brin Mathematics Research Centre (University of Maryland, USA), TIFR Centre for Applicable Mathematics (Bangalore, India), TU Darmstadt, Karlsruhe Institute of Technology, Universität Würzburg, Universität Mainz (Germany).</li>
+            <li>Certifications by the Academic Council of Matriculation Schools, Tamil Nadu, for the best academic performance in higher secondary and secondary school examinations (2012 and 2014). </li>
+          </ul>
+        </div>
+        </div>
+      </div>
+      
+
+      <details class="card more">
+        <summary>More about my research</summary>
+        <p class="content"> The hyperbolic systems of partial differential equations (PDEs) tend to develop discontinuous solutions even for 
                 smooth initial data. Furthermore, infinitely many weak entropy solutions can be constructed for multidimensional systems 
                 governing fluid motion, such as compressible and incompressible Euler systems. This opens an important question on 
                 admissibility criteria to select a physically reasonable, unique solution. Incidentally, many standard numerical methods 
                 pick up the correct physically relevant solution, and it is interesting to identify the underlying structural properties, 
                 such as positivity preservation and entropy inequality. Moreover, it is of fundamental importance that the schemes 
-                satisfy structure-preserving properties in order to analyze the convergence of numerical schemes.</p>
+                satisfy structure-preserving properties in order to analyse the convergence of numerical schemes.</p>
             <p class="content"> I'm also interested in developing efficient methods for multiscale PDEs. 
                 Standard explicit methods are inefficient for such systems, as the time step scales with the small parameters. 
                 Fully implicit methods for such nonlinear systems are also inefficient due to the need for iterative solvers 
@@ -201,8 +316,7 @@
                 that is independent of the small parameters are required. Furthermore, these methods must be consistent with the asymptotic 
                 limits of the PDEs, and hence it is important to develop asymptotic preserving IMEX methods for multiscale PDEs.
       </p>
-
-      <!-- <h2>Postdoctoral projects</h2> -->
+      </details>
     </div>
 
     <!-- Publications -->
@@ -279,7 +393,7 @@
         <li>Megala Anandan, S. V. Raghurama Rao, "Entropy conserving/stable schemes for vector-kinetic and macroscopic models", 
           19<sup>th</sup> International Conference on Hyperbolic Problems: Theory, Numerics and Applications (HYP2024), Shanghai, China.</li>
         <li>Megala Anandan, S. V. Raghurama Rao, "A discrete-kinetic entropy conserving and exact discontinuity capturing scheme for scalar conservation laws", 
-          XVIII International Conference on Hyperbolic Problems: Theory, Numerics, Applications (HYP2022), Málaga, Spain.</li>
+          XVIII International Conference on Hyperbolic Problems: Theory, Numerics, Applications (HYP2022), Málaga, Spain.</li>
         <li>Megala Anandan, S. V. Raghurama Rao, "D2Q9 model of upwind lattice Boltzmann scheme for hyperbolic scalar conservation laws", 
           ECCOMAS Congress 2022, Oslo, Norway.</li>
         <li>Megala Anandan, S. V. Raghurama Rao, "An entropy conservative and exact discontinuity capturing discrete kinetic scheme for scalar conservation laws", 
@@ -328,7 +442,7 @@ International Journal of Innovative Research in Engineering Science and Technolo
     <li><strong>Feb 2021 – Nov 2021 at the R.V. College of Engineering, Bangalore, India:</strong> Hyperbolic partial differential equations - Theory and computation, Instructor. <a href="https://youtube.com/playlist?list=PLHbpb-TTP3vRAKO9nnaGQzsP0mY8Yksmc&feature=shared"
       target="_blank">Lectures on YouTube</a></li>
   </ul>
-      I have also handled teaching and seminar assistanships in IISc Bangalore and JGU Mainz.
+      I have also handled teaching and seminar assistantships at IISc Bangalore and JGU Mainz.
   <ul>
     <li><strong>Winter semester 2026 - 2027 at the Johannes Gutenberg University of Mainz, Germany:</strong> Data-based mathematical modelling, Seminar Assistantship</li>
     <li><strong>Summer semester 2026 at the Johannes Gutenberg University of Mainz, Germany:</strong> Wave motion, Seminar Assistantship</li>
