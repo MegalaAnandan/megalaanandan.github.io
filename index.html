@@ -150,7 +150,8 @@
     .muted { color: #666; font-size: 0.92em; }
     .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
     .grid .card { margin: 0; }
-    .stack { display: flex; flex-direction: column; gap: 22px; }
+    .grid.even { grid-template-columns: 1fr 1fr; margin-top: 22px; }
+    .card.full { margin: 22px 0 0; }
     .expertise { display: grid; grid-template-columns: 12em 1fr; gap: 8px 18px; margin: 0; }
     .expertise dt { font-weight: bold; color: #2c3e50; }
     .expertise dd { margin: 0; }
@@ -162,7 +163,7 @@
       body { display: block; }
       .sidebar { position: static; width: auto; height: auto; padding: 24px 16px; }
       .main-content { margin-left: 0; padding: 20px; }
-      .grid, .expertise { grid-template-columns: 1fr; }
+      .grid, .grid.even, .expertise { grid-template-columns: 1fr; }
       .expertise dt { margin-top: 6px; }
       .tab { font-size: 1.2em; margin-bottom: 8px; }
       .tab-content { font-size: 1.05em; }
@@ -252,7 +253,6 @@
           </ul>
         </div>
 
-        <div class="stack">
         <div class="card">
           <h2>Education</h2>
           <ul class="timeline">
@@ -260,23 +260,25 @@
             <li><span class="date">2014 &ndash; 2018</span><strong>B.E., Mechanical Engineering</strong><br>PSG College of Technology, Coimbatore (affiliated to Anna University) <span class="muted">&middot; CGPA 9.15/10</span></li>
           </ul>
         </div>
+      </div>
 
-        <div class="card">
-          <h2>Core expertise</h2>
-          <dl class="expertise">
-            <dt>Simulation</dt>
-            <dd>Compressible Euler and Navier&ndash;Stokes down to the low-Mach limit, kinetic equations, charged-particle dynamics, hyperbolic systems; finite-volume, discontinuous Galerkin, lattice Boltzmann and kinetic schemes; implicit&ndash;explicit (IMEX) time stepping</dd>
-            <dt>Multiscale methods</dt>
-            <dd>Asymptotic-preserving and uniformly accurate schemes for low-Mach, diffusive kinetic and fast-oscillation limits; energy- and entropy-stable discretisations</dd>
-            <dt>Learning &amp; data</dt>
-            <dd>Physics-informed neural networks in PyTorch with automatic differentiation; continuous data assimilation of observations into flow models</dd>
-            <dt>Rigorous analysis</dt>
-            <dd>Stability, convergence and error estimates; validation against benchmarks</dd>
-            <dt>Programming</dt>
-            <dd>Python (NumPy, SciPy, PyTorch, TensorFlow), Julia, MATLAB, C; Linux, git, ParaView, LaTeX</dd>
-          </dl>
-        </div>
-  
+      <div class="card full">
+        <h2>Core expertise</h2>
+        <dl class="expertise">
+          <dt>Simulation</dt>
+          <dd>Compressible Euler and Navier&ndash;Stokes down to the low-Mach limit, kinetic equations, charged-particle dynamics, hyperbolic systems; finite-volume, discontinuous Galerkin, lattice Boltzmann and kinetic schemes; implicit&ndash;explicit (IMEX) time stepping</dd>
+          <dt>Multiscale methods</dt>
+          <dd>Asymptotic-preserving and uniformly accurate schemes for low-Mach, diffusive kinetic and fast-oscillation limits; energy- and entropy-stable discretisations</dd>
+          <dt>Learning &amp; data</dt>
+          <dd>Physics-informed neural networks in PyTorch with automatic differentiation; continuous data assimilation of observations into flow models</dd>
+          <dt>Rigorous analysis</dt>
+          <dd>Stability, convergence and error estimates; validation against benchmarks</dd>
+          <dt>Programming</dt>
+          <dd>Python (NumPy, SciPy, PyTorch, TensorFlow), Julia, MATLAB, C; Linux, git, ParaView, LaTeX</dd>
+        </dl>
+      </div>
+
+      <div class="grid even">
         <div class="card">
           <h2>Research code</h2>
           <ul>
@@ -296,9 +298,7 @@
             <li>Certifications by the Academic Council of Matriculation Schools, Tamil Nadu, for the best academic performance in higher secondary and secondary school examinations (2012 and 2014). </li>
           </ul>
         </div>
-        </div>
       </div>
-      
 
       <details class="card more">
         <summary>More about my research</summary>
